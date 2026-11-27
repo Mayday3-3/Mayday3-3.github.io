@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eom Siyeon Portfolio</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday personal page, read carefully by a selection judge
+   IDEA a plain designer's sketchbook: white pages, black ink, blue-gray panels
+   PICTURE the cannon clip from the Unity scene, large, right under the name
+   COLOUR white, black, greys; one muted blue #4f7fa6 as the only accent
+   TYPE Archivo 800 display + Inter text
+   LAYOUT name and intro across the top, clip full width beneath; projects as wide bands; stacks below 600px */
+:root{color-scheme:light dark;--n:var(--bg);--t:var(--sea2);--b:light-dark(#4f7fa6,#8fb3d1);--l:var(--mute);--w:var(--ink);--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111111,#eeeeee);--mute:light-dark(#555555,#a8a8a8);--sea2:light-dark(#f2f2f2,#1d1d1d);--line:light-dark(#dddddd,#2e2e2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,64px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;text-wrap:balance}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+.hero{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.lead{font-size:18px;color:var(--l);margin-top:16px;max-width:36em}
+.facts{display:grid;gap:10px;font-size:15px;color:var(--mute);background:var(--sea2);border-left:3px solid var(--b);border-radius:0 10px 10px 0;padding:18px 20px}
+.facts b{color:var(--w);font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.ghost{color:var(--ink)}
+.btn:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.clip{margin-top:clamp(24px,4vw,44px);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:1232/490}
+.clip video{width:100%;height:100%;object-fit:cover}
+.cap{font-size:14px;color:var(--l);margin-top:10px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px)}
+.proj ~ .proj{border-top:1px solid var(--line);margin-top:clamp(36px,5vw,64px);padding-top:clamp(36px,5vw,64px)}
+.meta{display:grid;gap:14px;align-content:start}
+.sum{color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--sea2);color:var(--b)}
+.role{border-left:4px solid var(--b);padding:4px 0 4px 14px}
+.role h3{margin-bottom:6px}
+.role ul{margin:0;padding-left:18px}
+.role li{margin:4px 0}
+.status{font-size:14px;color:var(--mute)}
+.maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.maps.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.maps.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.maps.show{grid-template-columns:minmax(0,1fr) minmax(0,2.1fr)}
+.map img{width:100%}
+.code{margin-top:18px}
+.code summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--b)}
+.code summary:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.code p{font-size:14px;color:var(--mute);margin:4px 0 10px}
+.code pre{background:var(--sea2);border-radius:8px;padding:14px 16px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;margin:0}
+.also{border-top:1px solid var(--line);margin-top:clamp(36px,5vw,64px);padding-top:24px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline}
+.also p{color:var(--mute)}
+.proj.one{grid-template-columns:minmax(0,1fr);gap:22px}
+.proj.one>*{max-width:760px}
+.maps.three .map img{aspect-ratio:4/3;object-fit:contain;background:#fff}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.strip .map{flex:0 0 min(78%,460px);scroll-snap-align:start}
+.strip .map img{aspect-ratio:16/10;object-fit:cover}
+.sub{font-size:20px;margin-top:clamp(28px,4vw,44px);margin-bottom:12px}
+.map{margin:0}
+.map button{all:unset;cursor:zoom-in;display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.map button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.map figcaption{font-size:14px;margin-top:8px;color:var(--mute)}
+.map figcaption b{display:block;color:var(--ink);font-weight:600}
+.world{margin-top:22px;background:var(--sea2);border-radius:10px;padding:18px 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.world div{font-size:15px}
+.world b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.skills{background:var(--sea2)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:24px}
+.grid3 h3{margin-bottom:8px}
+.grid3 p{color:var(--mute);font-size:15px}
+footer{background:var(--bg);color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+#zoom{position:fixed;inset:0;background:rgba(10,10,10,.92);display:none;place-items:center;padding:16px;z-index:9;cursor:zoom-out}
+#zoom.on{display:grid}
+#zoom img{max-height:92vh;border-radius:8px;background:#fff}
+@media(max-width:900px){.proj{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.maps.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.top{grid-template-columns:minmax(0,1fr)}.maps,.maps.two,.maps.show,.grid3,.world{grid-template-columns:minmax(0,1fr)}.clip{aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){.clip video{display:none}.clip{background:#000 url(poster.jpg) center/cover}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Eom Siyeon</h1>
+        <p class="lead">I develop XR games in Unity, working on both gameplay programming and game design.</p>
+        <div class="links">
+          <a class="btn main" href="#projects">See projects</a>
+        </div>
+      </div>
+      <div class="facts">
+        <p><b>School:</b> Kyung Hee University</p>
+        <p><b>Position:</b> Undergraduate researcher, Department of XR-AI Convergence</p>
+        <p><b>Major:</b> Applied Physics</p>
+        <p><b>Tools:</b> Unity (C#), Unreal Engine, SVN, Git</p>
+        <p><b>Contact:</b> bluetide62@khu.ac.kr</p>
+      </div>
+    </div>
+    <div class="clip"><video src="cannon.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="Cannon firing in the Unity scene view"></video></div>
+    <p class="cap">My cannon system running in the Unity scene view of XR Pirates.</p>
+  </div>
+</header>
+
+<main id="projects" class="band">
+  <div class="wrap">
+
+    <section class="proj">
+      <div class="meta">
+        <h2>XR Pirates</h2>
+        <p class="sum">A pirate game for a CAVE, an interactive space with projections on four surfaces. The player is a pirate on board the ship, touching the screens to aim the cannons and wipe out the ghosts.</p>
+        <div class="tags"><span class="tag">Unity 6</span><span class="tag">C#</span><span class="tag">CAVE / XR</span><span class="tag">Team project</span></div>
+        <p class="status">Jul – Sep 2026 · Prototype</p>
+      </div>
+      <div class="role">
+        <h3>My role: gameplay programmer</h3>
+        <ul>
+          <li><b>Cannon system:</b> touch-and-drag aiming with a trajectory preview, cooldown, and damage on hit.</li>
+          <li><b>Team scoring:</b> points for ghost kills and penalties when the ship takes damage.</li>
+          <li><b>Live ranking UI:</b> top 5 teams plus the current team's own rank.</li>
+          <li><b>Hardware testing:</b> tested touch input on all four CAVE screens and found the floor screen issue early, before the team built on it.</li>
+        </ul>
+        <details class="code">
+          <summary>View code: Cannon_Dmg_Basic.cs (aiming, cooldown, trajectory)</summary>
+          <p>Excerpt. Dragging sets the cannon's angle and shows the predicted arc; firing is limited by a cooldown. Prototyped with mouse input before moving to touch.</p>
+          <pre><code>// Drag to set the cannon&#x27;s angle, clamped to its limits
+float GetDraggedElevation()
+{
+    float verticalDrag = Input.mousePosition.y - mouseDownPosition.y;
+    return Mathf.Clamp(currentElevation + verticalDrag * dragSensitivity,
+                       minElevation, maxElevation);
+}
+
+// Fire only when the cooldown has passed
+void TryFire()
+{
+    if (Time.time &gt;= lastFireTime + cooldownTime)
+    {
+        Fire();
+        lastFireTime = Time.time;
+    }
+}
+
+void Fire()
+{
+    GameObject ball = Instantiate(cannonballPrefab, firePoint.position, firePoint.rotation);
+    ball.GetComponent&lt;CannonballProjectile&gt;().damage = damage;
+
+    Rigidbody rb = ball.GetComponent&lt;Rigidbody&gt;();
+    rb.AddForce(firePoint.forward * launchForce, ForceMode.VelocityChange);
+}
+
+// Draw the predicted arc: p = p0 + v*t + 1/2*g*t^2
+void ShowTrajectoryPreview(float elevationAngle)
+{
+    Vector3 direction = Quaternion.AngleAxis(-elevationAngle, rightAxis) * baseForwardFlat;
+    Vector3 velocity = direction * launchForce;
+
+    lineRenderer.positionCount = trajectoryPoints;
+    lineRenderer.enabled = true;
+
+    for (int i = 0; i &lt; trajectoryPoints; i++)
+    {
+        float t = i * trajectoryTimeStep;
+        Vector3 point = firePoint.position + velocity * t + 0.5f * Physics.gravity * t * t;
+        lineRenderer.SetPosition(i, point);
+    }
+}</code></pre>
+        </details>
+        <details class="code">
+          <summary>View code: GameManager.cs (scoring and ranking)</summary>
+          <p>Excerpt. Tracks each team's score and builds the live top-5 ranking.</p>
+          <pre><code>private const int GhostKillPoints = 10;
+private const int DeckDefensePenalty = 5;
+
+private Dictionary&lt;int, TeamData&gt; _teams = new Dictionary&lt;int, TeamData&gt;();
+private int _currentTeamId;
+
+// Scoring: points for each ghost, penalty when the deck takes damage
+public void RegisterGhostKill()
+{
+    if (_teams.TryGetValue(_currentTeamId, out TeamData team))
+    {
+        team.ghostKillCount++;
+        team.score += GhostKillPoints;
+    }
+}
+
+public void RegisterDeckDefenseFail(int amount)
+{
+    if (_teams.TryGetValue(_currentTeamId, out TeamData team))
+    {
+        team.deckDefenseFailCount += amount;
+        team.score -= amount * DeckDefensePenalty;
+    }
+}
+
+// Ranking: top teams for the board, and one team&#x27;s own place
+public List&lt;TeamData&gt; GetRankedTeams()
+{
+    return _teams.Values.OrderByDescending(t =&gt; t.score).ToList();
+}
+
+public List&lt;TeamData&gt; GetTopTeams(int count = 5)
+{
+    return _teams.Values.OrderByDescending(t =&gt; t.score).Take(count).ToList();
+}
+
+public int GetTeamRank(int teamId)
+{
+    var ranked = GetRankedTeams();
+    for (int i = 0; i &lt; ranked.Count; i++)
+    {
+        if (ranked[i].teamId == teamId)
+            return i + 1;
+    }
+    return -1;
+}</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="proj one" id="odysseus">
+      <div class="meta">
+        <h2>The Voyage of Odysseus</h2>
+        <p class="sum">A VR game played with a headset and a motion chair. The player takes the role of Odysseus on his journey home, shooting arrows to interact with the Cyclopes, Circe and the Sirens, facing Scylla, and finally returning home.</p>
+        <div class="tags"><span class="tag">VR (HMD)</span><span class="tag">Motion chair</span><span class="tag">Team of 5</span><span class="tag">Co-show 2026</span></div>
+        <p class="status">Sep 2026 – present · In development</p>
+      </div>
+      <div class="role">
+        <h3>My role: team lead &amp; game designer</h3>
+        <ul>
+          <li>Led the team and managed the schedule.</li>
+          <li>Wrote the concept sheets and the basic map layout.</li>
+          <li>Reviewed and gave feedback on all design work.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="strip-wrap" style="margin-top:28px">
+      <div class="strip" id="odyStrip">
+        <figure class="map"><button type="button" data-src="ody-cover.jpg" aria-label="Enlarge: Title screen"><img src="ody-cover.jpg" alt="Title screen: Odysseus on his ship at sunset"></button>
+          <figcaption><b>Title screen</b></figcaption></figure>
+        <figure class="map"><button type="button" data-src="ody-play1.jpg" aria-label="Enlarge: Aiming"><img src="ody-play1.jpg" alt="Visitor aiming at an enemy on a cliff"></button>
+          <figcaption><b>Aiming</b></figcaption></figure>
+        <figure class="map"><button type="button" data-src="ody-play2.jpg" aria-label="Enlarge: Sailing"><img src="ody-play2.jpg" alt="Ship sailing toward a misty island"></button>
+          <figcaption><b>Sailing</b></figcaption></figure>
+        <figure class="map"><button type="button" data-src="ody-play3.jpg" aria-label="Enlarge: Circe's island"><img src="ody-play3.jpg" alt="Arrival screen for Circe's island"></button>
+          <figcaption><b>Circe's island</b></figcaption></figure>
+      </div>
+    </div>
+    <p class="status" style="margin-top:10px">Gameplay photos taken during the Co-show 2026 demo.</p>
+
+    <section class="proj">
+      <div class="meta">
+        <h2>Mr. Dinger's Toy Factory</h2>
+        <p class="sum">A co-op game for 2 to 4 players set in a toy factory. Each player works at their own bench while toys ride the conveyor belts, until the power cuts out.</p>
+        <div class="tags"><span class="tag">Systems design</span><span class="tag">Narrative design</span><span class="tag">Content design</span><span class="tag">2–4 players</span></div>
+        <p class="status">Sep 2026 – present · In development</p>
+        <div><a class="btn ghost" href="https://docs.google.com/document/d/1M3xOaSTtB-YJbNkwKWYdHnmLLNifxT86mmOmxd7CQc8/edit?usp=sharing">Map &amp; setting doc (Korean)</a></div>
+      </div>
+      <div>
+        <div class="role">
+          <h3>My role: systems, narrative &amp; content designer</h3>
+          <ul>
+            <li><b>Map layout:</b> the basic floor plan, from first layout to a revised version.</li>
+            <li><b>Gimmicks:</b> planned the factory's gimmicks, like the blackout and the curtained hiding cabinets.</li>
+            <li><b>Creature:</b> key settings and how it chooses its targets.</li>
+            <li><b>Player routes:</b> how players move around the factory and where they can hide.</li>
+            <li><b>Interactions:</b> chose and planned what players can do, including the workbench and its packing tools.</li>
+            <li><b>World setting:</b> wrote the factory's story and background.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <h3 class="sub">Map iterations</h3>
+    <div class="maps three">
+      <figure class="map"><button type="button" data-src="map-v1.png" aria-label="Enlarge first layout"><img src="map-v1.png" alt="First layout: four player workbenches, four racks, outer conveyor belt and toy output conveyor"></button>
+        <figcaption><b>1 · First layout</b>Workbenches, racks and conveyor belts.</figcaption></figure>
+      <figure class="map"><button type="button" data-src="map-routes.png" aria-label="Enlarge creature routes"><img src="map-routes.png" alt="Creature routes after the blackout, climbing and jumping over racks"></button>
+        <figcaption><b>2 · Creature routes</b>Where the creature moves after the blackout.</figcaption></figure>
+      <figure class="map"><button type="button" data-src="map-v2.png" aria-label="Enlarge revised map"><img src="map-v2.png" alt="Revised map with curtained hiding cabinets, box position and submission point"></button>
+        <figcaption><b>3 · Revised map</b>Added hiding cabinets and a submission point.</figcaption></figure>
+    </div>
+    <h3 class="sub">Player workbench</h3>
+    <div class="maps two">
+      <figure class="map"><button type="button" data-src="bench-1.png" aria-label="Enlarge workbench layout"><img src="bench-1.png" alt="Workbench layout: extra-parts box, tape, ribbon roll, discard report button and packing area"></button>
+        <figcaption><b>Workbench layout</b>Packing tools and the disposal report button.</figcaption></figure>
+      <figure class="map"><button type="button" data-src="bench-2.png" aria-label="Enlarge box drop"><img src="bench-2.png" alt="A packing machine above the bench drops a box onto the packing area"></button>
+        <figcaption><b>Box drop</b>A box drops onto the bench for packing.</figcaption></figure>
+    </div>
+    <p class="status" style="margin-top:10px">Drawing labels are in Korean. Select any drawing to enlarge it.</p>
+
+    <div class="also">
+      <h3>Also worked on</h3>
+      <p>VR Demolition Derby (Unreal Engine, in-world UI)</p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Eom Siyeon · Kyung Hee University · bluetide62@khu.ac.kr</p>
+  </div>
+</footer>
+
+<div id="zoom" role="dialog" aria-label="Enlarged map"><img alt=""></div>
+
+<script>
+{
+  const z=document.getElementById('zoom'),zi=z.querySelector('img');
+  document.querySelectorAll('.map button').forEach(b=>b.addEventListener('click',()=>{zi.src=b.dataset.src;zi.alt=b.querySelector('img').alt;z.classList.add('on')}));
+  z.addEventListener('click',()=>z.classList.remove('on'));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')z.classList.remove('on')});
+  const st=document.getElementById('odyStrip');
+  const go=d=>{const w=st.querySelector('.map').getBoundingClientRect().width+14;st.scrollBy({left:d*w,behavior:'smooth'})};
+  st.tabIndex=0;st.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+}
+</script>
+</body>
+</html>
